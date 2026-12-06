@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1f14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Santa Cam">
+  <title>A peek at Santa</title>
+  <style>
+    :root {
+      --bg-1: #0b1f14;
+      --bg-2: #123322;
+      --bg-3: #1a0f12;
+      --gold: #f0d27a;
+      --gold-2: #c9a227;
+      --cream: #fff6e4;
+      --red-dark: #7d1519;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(ellipse at top, var(--bg-2), var(--bg-1) 55%, var(--bg-3) 100%);
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem 1rem 2rem;
+      overflow-x: hidden;
+    }
+    .sky {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .flake {
+      position: absolute;
+      top: -10%;
+      color: rgba(255,255,255,0.7);
+      animation: fall linear infinite;
+      user-select: none;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(240deg); }
+    }
+    main { position: relative; z-index: 1; width: 100%; max-width: 22rem; text-align: center; }
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin: 0 0 0.35rem;
+      color: var(--gold);
+      text-shadow: 0 2px 0 var(--red-dark);
+    }
+    .meta {
+      margin: 0 0 0.9rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.8;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(30,77,50,0.72), rgba(12,28,20,0.86));
+      border: 2px solid rgba(240,210,122,0.45);
+      border-radius: 1.1rem;
+      padding: 1.15rem 1rem 1.25rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.4);
+    }
+    .moon { font-size: 2.4rem; line-height: 1; margin: 0.2rem 0 0.5rem; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold);
+      margin: 0 0 0.45rem;
+    }
+    p {
+      margin: 0.35rem 0 0.8rem;
+      line-height: 1.4;
+      font-family: system-ui, sans-serif;
+      font-size: 0.95rem;
+    }
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 3.1rem;
+      padding: 0.8rem 1.1rem;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffe39a, var(--gold) 50%, var(--gold-2));
+      color: #3a1f0c;
+      font-family: system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+      box-shadow: 0 5px 0 #8a6a14, 0 10px 20px rgba(0,0,0,0.35);
+    }
+    .btn:active { transform: translateY(2px); box-shadow: 0 3px 0 #8a6a14; }
+    .note {
+      font-family: system-ui, sans-serif;
+      font-size: 0.8rem;
+      opacity: 0.8;
+      margin: 0.75rem 0 0;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true" id="sky"></div>
+  <main>
+    <h1>A peek at Santa</h1>
+    <p class="meta" id="meta"></p>
+    <div class="card" id="card"></div>
+  </main>
+
+  <script>
+    const DAYS = {
+  "1": [
+    {
+      "title": "Help With Someone Out Around Your Home",
+      "A": "aHX1J5AOXSI",
+      "B": "wy3omDWbDaA",
+      "C": "zIeAaGbqafg"
+    },
+    {
+      "title": "Five Things You Like About Yourself List",
+      "A": "nyA6hdtr_lQ",
+      "B": "HHK5mpLv4AA",
+      "C": "JaZmu8nESqM"
+    },
+    {
+      "title": "Silly Dance Day",
+      "A": "1XancflZBMI",
+      "B": "NM-A9rxp6uk",
+      "C": "8SF1jY4_QkU"
+    },
+    {
+      "title": "Give Everyone A Great Big Hug Day",
+      "A": "utTkHH0G2-Q",
+      "B": "7Kvj5dWEn-w",
+      "C": "evlPvDtxqDE"
+    },
+    {
+      "title": "Draw Favorite People",
+      "A": "WA2uj-zE5Mk",
+      "B": "2C3KTCgJPtc",
+      "C": "b71ZJ7RUl7A"
+    },
+    {
+      "title": "Hide & Seek & Hug",
+      "A": "zhgXAEYT12w",
+      "B": "SNWxg-NG9-g",
+      "C": "auAMcU08l6Q"
+    },
+    {
+      "title": "Call Someone And Tell Them You Love Them Day",
+      "A": "JUUdYU-Qefk",
+      "B": "74XsELEXnqc",
+      "C": "44H7DeodIZs"
+    },
+    {
+      "title": "Play St. Nick Tac Toe",
+      "A": "0RH2_dtI9yE",
+      "B": "Qum766Nuf5Q",
+      "C": "JaUuJbSBYNM"
+    },
+    {
+      "title": "Feed Your Favorite Animals",
+      "A": "wIUSAu8pIYc",
+      "B": "6H17Ma98aPg",
+      "C": "SWZn_lHnMeU"
+    },
+    {
+      "title": "Extra Good Manners Day",
+      "A": "ieKU8G61Wyo",
+      "B": "2jCjvkVc5VU",
+      "C": "5jyn_XqU6yI"
+    },
+    {
+      "title": "Draw Your Favorite Holiday Treat",
+      "A": "ekfAvY3IP58",
+      "B": "JA4duXkxgmU",
+      "C": "HfDNn7VWob0"
+    },
+    {
+      "title": "Wrap A Present With Someone",
+      "A": "KwNFy-sdQks",
+      "B": "GftSlA-KmGc",
+      "C": "Le7IJFUN5ik"
+    },
+    {
+      "title": "Give Everyone A Great Big Smile Day",
+      "A": "aP0gdxBV6h8",
+      "B": "2Tgt9lOxSms",
+      "C": "H9vTrZsioMs"
+    },
+    {
+      "title": "Write A Thank You Note To Someone Special",
+      "A": "ECsArAiff0Q",
+      "B": "rO99b_yTVNg",
+      "C": "yApXI_Q-j3M"
+    },
+    {
+      "title": "Play Along To Your Favorite Songs Day",
+      "A": "HcV0EC8PxIk",
+      "B": "3XXTeOZIElU",
+      "C": "JrScqgMGSNM"
+    },
+    {
+      "title": "Make A Snack And Share It Day",
+      "A": "mCxMcAmjUYM",
+      "B": "NnvEE2G3Czg",
+      "C": "uSsBWaF2pHI"
+    },
+    {
+      "title": "Snuggle Up And Watch A Xmas Movie Day",
+      "A": "p4RdEuulvXg",
+      "B": "QebAYYtKglc",
+      "C": "D19XnCMy448"
+    },
+    {
+      "title": "Play St. Nick-Tionary",
+      "A": "jL86x5OQSIw",
+      "B": "ytMM4Jybn_w",
+      "C": "O5x7JHKVqkg"
+    },
+    {
+      "title": "Make A Present For Someone",
+      "A": "bE-WvLKrkLY",
+      "B": "GVc2VHrlWkU",
+      "C": "8wvuVQUdNgA"
+    },
+    {
+      "title": "Write A Short Kindness Story",
+      "A": "g3S99z_YdeQ",
+      "B": "9gfi--V0UrM",
+      "C": "hPScT_a7QgI"
+    },
+    {
+      "title": "Exercise Together",
+      "A": "SKnFS_BoAYE",
+      "B": "peTZRjF0AWA",
+      "C": "8g7P3RU8ZTs"
+    },
+    {
+      "title": "Make Paper Chain Ornaments Together",
+      "A": "bdvewqGlUhk",
+      "B": "RCiNKUCDZlc",
+      "C": "3TPJ6xTKbSk"
+    },
+    {
+      "title": "Write About Your Favorite Acts Of Kindness",
+      "A": "AdU6CDXEgcY",
+      "B": null,
+      "C": "u3F4o8XHbk0"
+    }
+  ],
+  "2": [
+    {
+      "title": "Make Messes Go Away Day",
+      "A": "ucg7burzqN4",
+      "B": "GPBCe6q2jGs",
+      "C": "aEn0DQwphe4"
+    },
+    {
+      "title": "Say Something Nice to People Day",
+      "A": "mQqKY_h-6OE",
+      "B": "j4GmXpaqogA",
+      "C": "evNn2B_SH9I"
+    },
+    {
+      "title": "Write A Kind Note To Someone Day",
+      "A": "nGlI3FDxo6o",
+      "B": "suLUwe1yDuo",
+      "C": "3dR7V9qxKe8"
+    },
+    {
+      "title": "Sharing Is Caring Day",
+      "A": "nIDatTaZPZo",
+      "B": "VAnf45VnjZE",
+      "C": "KfoxI0z_f4o"
+    },
+    {
+      "title": "Help Make a Meal Day",
+      "A": "5oFDPqQlZrc",
+      "B": "TWEHbVjTXf8",
+      "C": "_whuj6G-hO8"
+    },
+    {
+      "title": "Write All The Ways You Were Kind",
+      "A": "baNwmyHHS9w",
+      "B": "cfrDBrit4ds",
+      "C": "ghJsTY02_V8"
+    },
+    {
+      "title": "Donate Day",
+      "A": "wl_HWIfTO9k",
+      "B": "niH03OLzflw",
+      "C": "svd_zuyVrgM"
+    },
+    {
+      "title": "Play Together Day",
+      "A": "aN9VJBKzfMQ",
+      "B": "XECbO1eGal0",
+      "C": "8yTC4wcxCe8"
+    },
+    {
+      "title": "Please, Thank You And You're Welcome Day",
+      "A": "mit57UjMFiQ",
+      "B": "dLDloekXfpo",
+      "C": "MtmXgq-Q-Ys"
+    },
+    {
+      "title": "Rock, Paper, Scissors and Hug Day",
+      "A": "FIsSQzhcLHo",
+      "B": "Tt18fbc8REU",
+      "C": "LIRbFzuqJi4"
+    },
+    {
+      "title": "Give Someone a Smile Day",
+      "A": "RKzyWdvif-w",
+      "B": "BOW1sQtyOh0",
+      "C": "Yc4NDAQ3FSE"
+    },
+    {
+      "title": "Ask People About Their Day Day",
+      "A": "7f_cueRdnqY",
+      "B": "mO0iEVtKkzk",
+      "C": "M42g0odDf8g"
+    },
+    {
+      "title": "Read Books Together Day",
+      "A": "nSS0RJGeJb4",
+      "B": "J6jy21f9PnE",
+      "C": "E_wKHSUeiuI"
+    },
+    {
+      "title": "Together Time Day",
+      "A": "74xnAny4X08",
+      "B": "ohKktdugNH4",
+      "C": "cM2ioEtPF2I"
+    },
+    {
+      "title": "Make Christmas Cards for Someone Day",
+      "A": "-Fia2VRny7I",
+      "B": "RJvCWFFJIwQ",
+      "C": "fMClHGjtRDU"
+    },
+    {
+      "title": "Help Someone Who Needs It Day",
+      "A": "FFX0GQoK_9M",
+      "B": "lUZqt-jbMKk",
+      "C": "1H0Jl6pqekQ"
+    },
+    {
+      "title": "Find a Heart and Get a Hug",
+      "A": "555SGMxT_aY",
+      "B": "zGN1_yvl4Gg",
+      "C": "GWKBoR3KOCc"
+    },
+    {
+      "title": "Tell Someone You Love Them Day",
+      "A": "pC0k-PyDExk",
+      "B": "SEslseflAdM",
+      "C": "d0QYHMAelEw"
+    },
+    {
+      "title": "Draw A Picture For Someone Day",
+      "A": "MLT4FrrTUt0",
+      "B": "EHQFRtZA5gE",
+      "C": "rRNKhyaxhYc"
+    },
+    {
+      "title": "Dance Party At The North Pole",
+      "A": "udgHg74Frg8",
+      "B": "UNbkDa5ksNY",
+      "C": "etwgK3vrJ2Y"
+    },
+    {
+      "title": "Cookie Decorating Day",
+      "A": "DunQRAP412A",
+      "B": "Lp5bCVTP9zE",
+      "C": "dZaL8MsL-SA"
+    },
+    {
+      "title": "Sing Christmas Carols Together Day",
+      "A": "WXd-LFZKXv4",
+      "B": "vh-D5M6Uh-I",
+      "C": "ruDJDgrXSw8"
+    },
+    {
+      "title": "Be Kind To The World Around You",
+      "A": "NT_zJM8Ls_U",
+      "B": "QmXFmsI8DC8",
+      "C": null
+    }
+  ],
+  "3": [
+    {
+      "title": "Kindness Season Kickoff Day",
+      "A": "Ml6qHTssb3s",
+      "B": "41IS0vUaelM",
+      "C": "5IQfCwJesnA"
+    },
+    {
+      "title": "Pick Up What Needs Picking Up Day",
+      "A": "biEzdPi1T5I",
+      "B": "C6RZfEaX3w0",
+      "C": "9H5QkLKQ7Cc"
+    },
+    {
+      "title": "Write Kindness Sticky Notes Day",
+      "A": "aPRtok1yFsY",
+      "B": "iP5AvwhOg8M",
+      "C": "3Z7lcrlFBOo"
+    },
+    {
+      "title": "Sing Along Sing Pong Day",
+      "A": "RkzBk9D2s6E",
+      "B": "M8EcysVKPoc",
+      "C": "Gj---bdsbss"
+    },
+    {
+      "title": "Kindness Snowball Fight",
+      "A": "v5Jf_WJawYU",
+      "B": "yaN3ITJEMRs",
+      "C": "zX1deQ0DKs0"
+    },
+    {
+      "title": "Good Manners Goodies Day",
+      "A": "1d4fwuB6MT0",
+      "B": "97-cUjtz1s4",
+      "C": "srG2Db3f_Jg"
+    },
+    {
+      "title": "Decorate Together Day",
+      "A": "-4MMaJnFpGQ",
+      "B": "xSYJake81YU",
+      "C": "rPaBbZ4cMNY"
+    },
+    {
+      "title": "Love You More Than Day",
+      "A": "Fcro4-7ibdQ",
+      "B": "4JkZnhVH_tI",
+      "C": "b4UXgQQDkkw"
+    },
+    {
+      "title": "Count How Many Hugs You Can Give Day",
+      "A": "t6J4DFCNzw8",
+      "B": "UfHps3-kk0Q",
+      "C": "Kda1azFQ4Xw"
+    },
+    {
+      "title": "Make Video Calls Day",
+      "A": "zsSzaUvMxMI",
+      "B": "unY4KgSbwYY",
+      "C": "Slzey5Vkh-w"
+    },
+    {
+      "title": "Text The People You Love Day",
+      "A": "XZusyUQiap4",
+      "B": "BU_iFCM84S0",
+      "C": "im4SnnGK6JE"
+    },
+    {
+      "title": "Pick a Song and Dance Along Day",
+      "A": "tEgQisCPScU",
+      "B": "T11Bnz7oZbo",
+      "C": "-JEgdax26kw"
+    },
+    {
+      "title": "Make Kindness Movies",
+      "A": "LCdx4FTCpfA",
+      "B": "3a4Lgj1IO0Y",
+      "C": "7UHUJ0_8paw"
+    },
+    {
+      "title": "Make Kindness Flowers Day",
+      "A": "zfT40UZlVV8",
+      "B": "13pL4uXoqrk",
+      "C": "AcZ6ole9-Xg"
+    },
+    {
+      "title": "Smile All Day Day",
+      "A": "eO94nGe1IzA",
+      "B": "btTXV3_TImQ",
+      "C": "eDF3Ez36gTE"
+    },
+    {
+      "title": "Take Care of Someone Time",
+      "A": "_psGNS1IUVc",
+      "B": "ksuZi_SXXxc",
+      "C": "DqHeaKzdsnM"
+    },
+    {
+      "title": "Make Kind-y Canes",
+      "A": "jTm9vYJj--o",
+      "B": "pp3hsyN9vH0",
+      "C": "S5ONP8DyTCI"
+    },
+    {
+      "title": "Hotter Colder Seek & Hug Day",
+      "A": "Gl6jmDggyhc",
+      "B": "gFwJJP-Twc4",
+      "C": "8RJIrn4dROg"
+    },
+    {
+      "title": "Draw Pictures of You With Those You Love",
+      "A": "8FDN8m0ou8g",
+      "B": "Q7NPAyMzwzY",
+      "C": "yhqMHp4EBoI"
+    },
+    {
+      "title": "Make Kindness Puppets Day",
+      "A": "ddl83OLaP98",
+      "B": "ZFVaRUUBvVM",
+      "C": "RRsDegqHHjQ"
+    },
+    {
+      "title": "Be Kind To Yourself Day",
+      "A": "05BrA-ZvX0Y",
+      "B": "WVmWvmNJTCQ",
+      "C": "gm4vC-u06Xc"
+    },
+    {
+      "title": "Make Kindness Bookmarks Day",
+      "A": "_sSMdAtQ4iA",
+      "B": "Tyep-So3dvI",
+      "C": "loMxADpbcyU"
+    },
+    {
+      "title": "Be Kind Today, Tomorrow and The Whole Year Through",
+      "A": "LVec2kqgdts",
+      "B": null,
+      "C": null
+    }
+  ]
+};
+    const UNAVAILABLE = new Set(["utTkHH0G2-Q", "NT_zJM8Ls_U"]);
+    const START_YEAR = 2026;
+    const STORAGE_KEY = "santa-cam-last-video";
+    const COOKIE_NAME = "santa_cam_last";
+
+    function $(id) { return document.getElementById(id); }
+
+    function parseParams() {
+      const q = new URLSearchParams(location.search);
+      const rawSeason = q.get("season");
+      const rawDate = q.get("date");
+      const rawDry = (q.get("dry") || "").toLowerCase();
+      return {
+        season: rawSeason ? Number(rawSeason) : null,
+        date: rawDate,
+        dry: q.has("dry") && rawDry !== "0" && rawDry !== "false"
+      };
+    }
+
+    function parseDateOverride(raw, now) {
+      if (!raw) return null;
+      const m = String(raw).trim().match(/^(?:(\d{4})-)?(\d{1,2})-(\d{1,2})$/);
+      if (!m) return null;
+      const year = m[1] ? Number(m[1]) : now.getFullYear();
+      const month = Number(m[2]);
+      const day = Number(m[3]);
+      const d = new Date(year, month - 1, day, now.getHours(), now.getMinutes(), now.getSeconds());
+      if (d.getMonth() !== month - 1 || d.getDate() !== day) return null;
+      return d;
+    }
+
+    function seasonForYear(year) {
+      return ((year - START_YEAR) % 3 + 3) % 3 + 1;
+    }
+
+    function dayIndexFor(date) {
+      const day = date.getDate();
+      if (day <= 23) return day - 1;
+      return 22;
+    }
+
+    function availableVariants(day) {
+      const out = [];
+      for (const letter of ["A", "B", "C"]) {
+        const id = day[letter];
+        if (id && !UNAVAILABLE.has(id)) out.push({ id: id, letter: letter });
+      }
+      return out;
+    }
+
+    function pickVariant(day, lastId) {
+      const options = availableVariants(day);
+      if (!options.length) return null;
+      if (options.length === 1) return options[0];
+      const pool = options.filter(function (opt) { return opt.id !== lastId; });
+      const use = pool.length ? pool : options;
+      return use[Math.floor(Math.random() * use.length)];
+    }
+
+    function readCookie(name) {
+      try {
+        const parts = (document.cookie || "").split(";");
+        for (let i = 0; i < parts.length; i++) {
+          const part = parts[i].trim();
+          if (part.indexOf(name + "=") === 0) {
+            return decodeURIComponent(part.slice(name.length + 1));
+          }
+        }
+      } catch (err) {}
+      return "";
+    }
+
+    function readLastId() {
+      try {
+        const v = localStorage.getItem(STORAGE_KEY);
+        if (v) return v;
+      } catch (err) {}
+      return readCookie(COOKIE_NAME) || "";
+    }
+
+    function writeLastId(id) {
+      if (!id) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, id);
+        return;
+      } catch (err) {}
+      try {
+        const secure = (location.protocol === "https:") ? "; Secure" : "";
+        document.cookie = COOKIE_NAME + "=" + encodeURIComponent(id) +
+          "; Path=/; Max-Age=31536000; SameSite=Lax" + secure;
+      } catch (err) {}
+    }
+
+    function watchUrl(id) {
+      return "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
+    }
+
+    function snow() {
+      const sky = $("sky");
+      if (!sky) return;
+      const marks = ["❄", "❅", "✦", "·"];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement("span");
+        el.className = "flake";
+        el.textContent = marks[i % marks.length];
+        el.style.left = (Math.random() * 100) + "%";
+        el.style.fontSize = (8 + Math.random() * 16) + "px";
+        el.style.animationDuration = (8 + Math.random() * 14) + "s";
+        el.style.animationDelay = (-Math.random() * 16) + "s";
+        el.style.opacity = String(0.35 + Math.random() * 0.5);
+        sky.appendChild(el);
+      }
+    }
+
+    function dateLabel(d) {
+      return d.toLocaleDateString(undefined, { month: "long", day: "numeric" });
+    }
+
+    function choose(now, params, lastId) {
+      const when = parseDateOverride(params.date, now) || now;
+      const inDecember = when.getMonth() === 11;
+      const season = (params.season >= 1 && params.season <= 3) ? params.season : seasonForYear(when.getFullYear());
+      const days = DAYS[String(season)] || [];
+      const day = inDecember && days.length ? days[dayIndexFor(when)] : null;
+      const pick = day ? pickVariant(day, lastId) : null;
+      return { when: when, inDecember: inDecember, season: season, day: day, pick: pick };
+    }
+
+    function showSleeping() {
+      $("meta").textContent = "Back on December 1";
+      $("card").innerHTML =
+        '<div class="sleeping">' +
+          '<div class="moon">🌙</div>' +
+          '<h2>Santa is sleeping until December</h2>' +
+          '<p>Come back on December 1st for a new kindness message from the North Pole.</p>' +
+        '</div>';
+    }
+
+    function showTakingYou(result, dry) {
+      const pick = result.pick;
+      $("meta").textContent = "Season " + result.season + "  ·  " + dateLabel(result.when) +
+        (pick ? ("  ·  " + pick.letter) : "");
+      if (!pick) {
+        $("card").innerHTML =
+          "<h2>Santa's workshop is tidy right now</h2>" +
+          '<p>Try again a little later, or come back on another December day.</p>';
+        return null;
+      }
+      const url = watchUrl(pick.id);
+      const heading = dry ? "Here is Santa's message" : "Taking you to Santa…";
+      const blurb = dry
+        ? (result.day.title + " (" + pick.letter + "). Dry run — this page did not redirect.")
+        : "If nothing happens, tap below.";
+      $("card").innerHTML =
+        '<h2>' + heading + '</h2>' +
+        '<p>' + blurb + '</p>' +
+        '<a class="btn" href="' + url + '" rel="noopener">Open Santa on YouTube</a>' +
+        (dry ? '<p class="note">' + url + '</p>' : '');
+      return url;
+    }
+
+    const params = parseParams();
+    const lastId = readLastId();
+    const result = choose(new Date(), params, lastId);
+    snow();
+    if (!result.inDecember) {
+      showSleeping();
+    } else {
+      if (result.pick) writeLastId(result.pick.id);
+      const url = showTakingYou(result, params.dry);
+      if (url && !params.dry) {
+        location.replace(url);
+      }
+    }
+  </script>
+</body>
+</html>

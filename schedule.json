@@ -1,0 +1,443 @@
+{
+  "channel": "https://www.youtube.com/@santaskindness7429",
+  "playlists": {
+    "1": "https://www.youtube.com/playlist?list=PLVYsmd_MGuBc",
+    "2": "https://www.youtube.com/playlist?list=PLV2OEF_UeaQ0",
+    "3": "https://www.youtube.com/playlist?list=PLDesWJkqZ9Pk"
+  },
+  "unavailable": {
+    "utTkHH0G2-Q": "YouTube reports this video is not available",
+    "NT_zJM8Ls_U": "YouTube reports this video is not available"
+  },
+  "seasons": {
+    "1": {
+      "name": "Season One",
+      "days": [
+        {
+          "title": "Help With Someone Out Around Your Home",
+          "A": "aHX1J5AOXSI",
+          "B": "wy3omDWbDaA",
+          "C": "zIeAaGbqafg"
+        },
+        {
+          "title": "Five Things You Like About Yourself List",
+          "A": "nyA6hdtr_lQ",
+          "B": "HHK5mpLv4AA",
+          "C": "JaZmu8nESqM"
+        },
+        {
+          "title": "Silly Dance Day",
+          "A": "1XancflZBMI",
+          "B": "NM-A9rxp6uk",
+          "C": "8SF1jY4_QkU"
+        },
+        {
+          "title": "Give Everyone A Great Big Hug Day",
+          "A": "utTkHH0G2-Q",
+          "B": "7Kvj5dWEn-w",
+          "C": "evlPvDtxqDE"
+        },
+        {
+          "title": "Draw Favorite People",
+          "A": "WA2uj-zE5Mk",
+          "B": "2C3KTCgJPtc",
+          "C": "b71ZJ7RUl7A"
+        },
+        {
+          "title": "Hide & Seek & Hug",
+          "A": "zhgXAEYT12w",
+          "B": "SNWxg-NG9-g",
+          "C": "auAMcU08l6Q"
+        },
+        {
+          "title": "Call Someone And Tell Them You Love Them Day",
+          "A": "JUUdYU-Qefk",
+          "B": "74XsELEXnqc",
+          "C": "44H7DeodIZs"
+        },
+        {
+          "title": "Play St. Nick Tac Toe",
+          "A": "0RH2_dtI9yE",
+          "B": "Qum766Nuf5Q",
+          "C": "JaUuJbSBYNM"
+        },
+        {
+          "title": "Feed Your Favorite Animals",
+          "A": "wIUSAu8pIYc",
+          "B": "6H17Ma98aPg",
+          "C": "SWZn_lHnMeU"
+        },
+        {
+          "title": "Extra Good Manners Day",
+          "A": "ieKU8G61Wyo",
+          "B": "2jCjvkVc5VU",
+          "C": "5jyn_XqU6yI"
+        },
+        {
+          "title": "Draw Your Favorite Holiday Treat",
+          "A": "ekfAvY3IP58",
+          "B": "JA4duXkxgmU",
+          "C": "HfDNn7VWob0"
+        },
+        {
+          "title": "Wrap A Present With Someone",
+          "A": "KwNFy-sdQks",
+          "B": "GftSlA-KmGc",
+          "C": "Le7IJFUN5ik"
+        },
+        {
+          "title": "Give Everyone A Great Big Smile Day",
+          "A": "aP0gdxBV6h8",
+          "B": "2Tgt9lOxSms",
+          "C": "H9vTrZsioMs"
+        },
+        {
+          "title": "Write A Thank You Note To Someone Special",
+          "A": "ECsArAiff0Q",
+          "B": "rO99b_yTVNg",
+          "C": "yApXI_Q-j3M"
+        },
+        {
+          "title": "Play Along To Your Favorite Songs Day",
+          "A": "HcV0EC8PxIk",
+          "B": "3XXTeOZIElU",
+          "C": "JrScqgMGSNM"
+        },
+        {
+          "title": "Make A Snack And Share It Day",
+          "A": "mCxMcAmjUYM",
+          "B": "NnvEE2G3Czg",
+          "C": "uSsBWaF2pHI"
+        },
+        {
+          "title": "Snuggle Up And Watch A Xmas Movie Day",
+          "A": "p4RdEuulvXg",
+          "B": "QebAYYtKglc",
+          "C": "D19XnCMy448"
+        },
+        {
+          "title": "Play St. Nick-Tionary",
+          "A": "jL86x5OQSIw",
+          "B": "ytMM4Jybn_w",
+          "C": "O5x7JHKVqkg"
+        },
+        {
+          "title": "Make A Present For Someone",
+          "A": "bE-WvLKrkLY",
+          "B": "GVc2VHrlWkU",
+          "C": "8wvuVQUdNgA"
+        },
+        {
+          "title": "Write A Short Kindness Story",
+          "A": "g3S99z_YdeQ",
+          "B": "9gfi--V0UrM",
+          "C": "hPScT_a7QgI"
+        },
+        {
+          "title": "Exercise Together",
+          "A": "SKnFS_BoAYE",
+          "B": "peTZRjF0AWA",
+          "C": "8g7P3RU8ZTs"
+        },
+        {
+          "title": "Make Paper Chain Ornaments Together",
+          "A": "bdvewqGlUhk",
+          "B": "RCiNKUCDZlc",
+          "C": "3TPJ6xTKbSk"
+        },
+        {
+          "title": "Write About Your Favorite Acts Of Kindness",
+          "A": "AdU6CDXEgcY",
+          "B": null,
+          "C": "u3F4o8XHbk0"
+        }
+      ]
+    },
+    "2": {
+      "name": "Season Two",
+      "days": [
+        {
+          "title": "Make Messes Go Away Day",
+          "A": "ucg7burzqN4",
+          "B": "GPBCe6q2jGs",
+          "C": "aEn0DQwphe4"
+        },
+        {
+          "title": "Say Something Nice to People Day",
+          "A": "mQqKY_h-6OE",
+          "B": "j4GmXpaqogA",
+          "C": "evNn2B_SH9I"
+        },
+        {
+          "title": "Write A Kind Note To Someone Day",
+          "A": "nGlI3FDxo6o",
+          "B": "suLUwe1yDuo",
+          "C": "3dR7V9qxKe8"
+        },
+        {
+          "title": "Sharing Is Caring Day",
+          "A": "nIDatTaZPZo",
+          "B": "VAnf45VnjZE",
+          "C": "KfoxI0z_f4o"
+        },
+        {
+          "title": "Help Make a Meal Day",
+          "A": "5oFDPqQlZrc",
+          "B": "TWEHbVjTXf8",
+          "C": "_whuj6G-hO8"
+        },
+        {
+          "title": "Write All The Ways You Were Kind",
+          "A": "baNwmyHHS9w",
+          "B": "cfrDBrit4ds",
+          "C": "ghJsTY02_V8"
+        },
+        {
+          "title": "Donate Day",
+          "A": "wl_HWIfTO9k",
+          "B": "niH03OLzflw",
+          "C": "svd_zuyVrgM"
+        },
+        {
+          "title": "Play Together Day",
+          "A": "aN9VJBKzfMQ",
+          "B": "XECbO1eGal0",
+          "C": "8yTC4wcxCe8"
+        },
+        {
+          "title": "Please, Thank You And You're Welcome Day",
+          "A": "mit57UjMFiQ",
+          "B": "dLDloekXfpo",
+          "C": "MtmXgq-Q-Ys"
+        },
+        {
+          "title": "Rock, Paper, Scissors and Hug Day",
+          "A": "FIsSQzhcLHo",
+          "B": "Tt18fbc8REU",
+          "C": "LIRbFzuqJi4"
+        },
+        {
+          "title": "Give Someone a Smile Day",
+          "A": "RKzyWdvif-w",
+          "B": "BOW1sQtyOh0",
+          "C": "Yc4NDAQ3FSE"
+        },
+        {
+          "title": "Ask People About Their Day Day",
+          "A": "7f_cueRdnqY",
+          "B": "mO0iEVtKkzk",
+          "C": "M42g0odDf8g"
+        },
+        {
+          "title": "Read Books Together Day",
+          "A": "nSS0RJGeJb4",
+          "B": "J6jy21f9PnE",
+          "C": "E_wKHSUeiuI"
+        },
+        {
+          "title": "Together Time Day",
+          "A": "74xnAny4X08",
+          "B": "ohKktdugNH4",
+          "C": "cM2ioEtPF2I"
+        },
+        {
+          "title": "Make Christmas Cards for Someone Day",
+          "A": "-Fia2VRny7I",
+          "B": "RJvCWFFJIwQ",
+          "C": "fMClHGjtRDU"
+        },
+        {
+          "title": "Help Someone Who Needs It Day",
+          "A": "FFX0GQoK_9M",
+          "B": "lUZqt-jbMKk",
+          "C": "1H0Jl6pqekQ"
+        },
+        {
+          "title": "Find a Heart and Get a Hug",
+          "A": "555SGMxT_aY",
+          "B": "zGN1_yvl4Gg",
+          "C": "GWKBoR3KOCc"
+        },
+        {
+          "title": "Tell Someone You Love Them Day",
+          "A": "pC0k-PyDExk",
+          "B": "SEslseflAdM",
+          "C": "d0QYHMAelEw"
+        },
+        {
+          "title": "Draw A Picture For Someone Day",
+          "A": "MLT4FrrTUt0",
+          "B": "EHQFRtZA5gE",
+          "C": "rRNKhyaxhYc"
+        },
+        {
+          "title": "Dance Party At The North Pole",
+          "A": "udgHg74Frg8",
+          "B": "UNbkDa5ksNY",
+          "C": "etwgK3vrJ2Y"
+        },
+        {
+          "title": "Cookie Decorating Day",
+          "A": "DunQRAP412A",
+          "B": "Lp5bCVTP9zE",
+          "C": "dZaL8MsL-SA"
+        },
+        {
+          "title": "Sing Christmas Carols Together Day",
+          "A": "WXd-LFZKXv4",
+          "B": "vh-D5M6Uh-I",
+          "C": "ruDJDgrXSw8"
+        },
+        {
+          "title": "Be Kind To The World Around You",
+          "A": "NT_zJM8Ls_U",
+          "B": "QmXFmsI8DC8",
+          "C": null
+        }
+      ]
+    },
+    "3": {
+      "name": "Season Three",
+      "days": [
+        {
+          "title": "Kindness Season Kickoff Day",
+          "A": "Ml6qHTssb3s",
+          "B": "41IS0vUaelM",
+          "C": "5IQfCwJesnA"
+        },
+        {
+          "title": "Pick Up What Needs Picking Up Day",
+          "A": "biEzdPi1T5I",
+          "B": "C6RZfEaX3w0",
+          "C": "9H5QkLKQ7Cc"
+        },
+        {
+          "title": "Write Kindness Sticky Notes Day",
+          "A": "aPRtok1yFsY",
+          "B": "iP5AvwhOg8M",
+          "C": "3Z7lcrlFBOo"
+        },
+        {
+          "title": "Sing Along Sing Pong Day",
+          "A": "RkzBk9D2s6E",
+          "B": "M8EcysVKPoc",
+          "C": "Gj---bdsbss"
+        },
+        {
+          "title": "Kindness Snowball Fight",
+          "A": "v5Jf_WJawYU",
+          "B": "yaN3ITJEMRs",
+          "C": "zX1deQ0DKs0"
+        },
+        {
+          "title": "Good Manners Goodies Day",
+          "A": "1d4fwuB6MT0",
+          "B": "97-cUjtz1s4",
+          "C": "srG2Db3f_Jg"
+        },
+        {
+          "title": "Decorate Together Day",
+          "A": "-4MMaJnFpGQ",
+          "B": "xSYJake81YU",
+          "C": "rPaBbZ4cMNY"
+        },
+        {
+          "title": "Love You More Than Day",
+          "A": "Fcro4-7ibdQ",
+          "B": "4JkZnhVH_tI",
+          "C": "b4UXgQQDkkw"
+        },
+        {
+          "title": "Count How Many Hugs You Can Give Day",
+          "A": "t6J4DFCNzw8",
+          "B": "UfHps3-kk0Q",
+          "C": "Kda1azFQ4Xw"
+        },
+        {
+          "title": "Make Video Calls Day",
+          "A": "zsSzaUvMxMI",
+          "B": "unY4KgSbwYY",
+          "C": "Slzey5Vkh-w"
+        },
+        {
+          "title": "Text The People You Love Day",
+          "A": "XZusyUQiap4",
+          "B": "BU_iFCM84S0",
+          "C": "im4SnnGK6JE"
+        },
+        {
+          "title": "Pick a Song and Dance Along Day",
+          "A": "tEgQisCPScU",
+          "B": "T11Bnz7oZbo",
+          "C": "-JEgdax26kw"
+        },
+        {
+          "title": "Make Kindness Movies",
+          "A": "LCdx4FTCpfA",
+          "B": "3a4Lgj1IO0Y",
+          "C": "7UHUJ0_8paw"
+        },
+        {
+          "title": "Make Kindness Flowers Day",
+          "A": "zfT40UZlVV8",
+          "B": "13pL4uXoqrk",
+          "C": "AcZ6ole9-Xg"
+        },
+        {
+          "title": "Smile All Day Day",
+          "A": "eO94nGe1IzA",
+          "B": "btTXV3_TImQ",
+          "C": "eDF3Ez36gTE"
+        },
+        {
+          "title": "Take Care of Someone Time",
+          "A": "_psGNS1IUVc",
+          "B": "ksuZi_SXXxc",
+          "C": "DqHeaKzdsnM"
+        },
+        {
+          "title": "Make Kind-y Canes",
+          "A": "jTm9vYJj--o",
+          "B": "pp3hsyN9vH0",
+          "C": "S5ONP8DyTCI"
+        },
+        {
+          "title": "Hotter Colder Seek & Hug Day",
+          "A": "Gl6jmDggyhc",
+          "B": "gFwJJP-Twc4",
+          "C": "8RJIrn4dROg"
+        },
+        {
+          "title": "Draw Pictures of You With Those You Love",
+          "A": "8FDN8m0ou8g",
+          "B": "Q7NPAyMzwzY",
+          "C": "yhqMHp4EBoI"
+        },
+        {
+          "title": "Make Kindness Puppets Day",
+          "A": "ddl83OLaP98",
+          "B": "ZFVaRUUBvVM",
+          "C": "RRsDegqHHjQ"
+        },
+        {
+          "title": "Be Kind To Yourself Day",
+          "A": "05BrA-ZvX0Y",
+          "B": "WVmWvmNJTCQ",
+          "C": "gm4vC-u06Xc"
+        },
+        {
+          "title": "Make Kindness Bookmarks Day",
+          "A": "_sSMdAtQ4iA",
+          "B": "Tyep-So3dvI",
+          "C": "loMxADpbcyU"
+        },
+        {
+          "title": "Be Kind Today, Tomorrow and The Whole Year Through",
+          "A": "LVec2kqgdts",
+          "B": null,
+          "C": null
+        }
+      ]
+    }
+  }
+}
