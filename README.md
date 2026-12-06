@@ -2,7 +2,15 @@
 
 A tiny December page for Ken's Santa's Kindness tree ornament. Scanning the new QR code opens this page on any phone. It picks a short official Santa's Kindness YouTube video for the current season and date, choosing a random A/B/C variant for that day (never the same video twice in a row), then immediately sends the phone to that video on YouTube (`https://www.youtube.com/watch?v=…`) so iPhone and Android can open the YouTube app or site.
 
-This is meant to be hosted at **https://ironman288-spec.github.io/santa-cam/** (GitHub Pages, repo `ironman288-spec/santa-cam`). The sample QR code already points there.
+Live at **https://ironman288-spec.github.io/santa-cam/** (GitHub Pages from this repo's `main` branch).
+
+## Why this exists
+
+The ornament's original QR code (`https://qrco.de/2547j1zqu14`) used to play a short Santa video, but the company stopped hosting the videos and it now just lands on the [Santa's Kindness YouTube playlists](https://www.youtube.com/@santaskindness7429/playlists). This replacement code goes straight to the right video for the day instead.
+
+![Santa Cam QR code](qr-santa-cam.png)
+
+The QR code is in `qr-santa-cam.png` (print) and `qr-santa-cam.svg` (sharpest for any size), in a deep crimson (`#A8232F`) to match the original ornament print.
 
 ## How a video is chosen
 
@@ -32,7 +40,7 @@ A couple of Season 1 and Season 2 IDs were also reported as “not available” 
 
 ## QR code
 
-Generate a high-contrast print-ready PNG and SVG:
+Regenerate the crimson print-ready PNG and SVG (requires `pip install segno`):
 
 ```bash
 python3 generate-qr.py https://ironman288-spec.github.io/santa-cam/ qr-santa-cam
@@ -42,7 +50,7 @@ Print the square, including the white border, so it sits fully inside the orname
 
 ## Hosting
 
-This folder is the repo root: `index.html`, `README.md`, and the QR helper. Enable GitHub Pages on the `main` branch (root). `gh` was not logged in on the machine that prepared these files, so the repo still needs to be created and pushed from a signed-in browser or computer.
+GitHub Pages serves this repo's `main` branch (root). Files: `index.html` (the page), `schedule.json` (the video schedule, for reference), `generate-qr.py` (QR helper), and `qr-santa-cam.png` / `.svg` (the QR code). Edit `index.html` to change the schedule, and Pages republishes within a minute or two.
 
 ## Schedule
 
