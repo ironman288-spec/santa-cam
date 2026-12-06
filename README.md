@@ -48,9 +48,13 @@ python3 generate-qr.py https://ironman288-spec.github.io/santa-cam/ qr-santa-cam
 
 Print the square, including the white border, so it sits fully inside the ornament's round window (about 1.5 inches). Leave a little margin around the code so the three corner squares stay visible. Error correction is set to H.
 
+## Printing
+
+`qr-print-sheet.pdf` is a letter-size sheet with the code at six exact sizes (0.75", 1", 1.25", 1.5", 2" and 2.5" wide). Print it at **100% / Actual size** with **Fit to page turned off**, then cut out the size that fits the ornament. Printing the PNG directly usually makes the printer stretch it to fill the page.
+
 ## Hosting
 
-GitHub Pages serves this repo's `main` branch (root). Files: `index.html` (the page), `schedule.json` (the video schedule, for reference), `generate-qr.py` (QR helper), and `qr-santa-cam.png` / `.svg` (the QR code). Edit `index.html` to change the schedule, and Pages republishes within a minute or two.
+GitHub Pages serves this repo's `main` branch (root). Files: `index.html` (the page), `schedule.json` (the video schedule, for reference), `generate-qr.py` (QR helper), `qr-santa-cam.png` / `.svg` (the QR code), and `qr-print-sheet.pdf` (print sheet at exact sizes). Edit `index.html` to change the schedule, and Pages republishes within a minute or two.
 
 ## Schedule
 
