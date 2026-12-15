@@ -1,0 +1,4 @@
+# For generate-qr.py
+segno>=1.6
+# Pillow is only needed for the --sheet print PDF.
+Pillow>=9

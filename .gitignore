@@ -1,0 +1,9 @@
+# Generated ornament QR codes stay out of the repo; make them locally.
+qr-*.png
+qr-*.svg
+qr-*-print-sheet.pdf
+qr-print-sheet.pdf
+
+# Cloudflare Worker local files
+worker/node_modules/
+worker/.wrangler/

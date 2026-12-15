@@ -1,0 +1,15 @@
+# Santa Cam per-ornament rotation counter (Cloudflare Workers free tier).
+name = "santa-cam-rotation"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# One SQLite-backed Durable Object per ornament tag holds that ornament's
+# round-robin counter. SQLite-backed Durable Objects are available on the
+# Workers Free plan.
+[[durable_objects.bindings]]
+name = "ORNAMENT_COUNTER"
+class_name = "OrnamentCounter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["OrnamentCounter"]

@@ -552,6 +552,13 @@
     const STORAGE_KEY = "santa-cam-last-video";
     const COOKIE_NAME = "santa_cam_last";
 
+    // Per-ornament rotation. After deploying worker/ (see README), paste the
+    // Worker's URL here, e.g. "https://santa-cam-rotation.<your-subdomain>.workers.dev".
+    // While this is empty, every scan uses the per-phone rotation below.
+    const ROTATION_WORKER_URL = "";
+    const ROTATION_TIMEOUT_MS = 1500;
+    const ORNAMENT_TAG_RE = /^[a-z0-9][a-z0-9-]{0,31}$/;
+
     function $(id) { return document.getElementById(id); }
 
     function parseParams() {
@@ -559,10 +566,13 @@
       const rawSeason = q.get("season");
       const rawDate = q.get("date");
       const rawDry = (q.get("dry") || "").toLowerCase();
+      const rawOrnament = (q.get("o") || "").trim().toLowerCase();
       return {
         season: rawSeason ? Number(rawSeason) : null,
         date: rawDate,
-        dry: q.has("dry") && rawDry !== "0" && rawDry !== "false"
+        dry: q.has("dry") && rawDry !== "0" && rawDry !== "false",
+        ornament: rawOrnament,
+        ornamentValid: ORNAMENT_TAG_RE.test(rawOrnament)
       };
     }
 
@@ -644,6 +654,12 @@
       return "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
     }
 
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
     function snow() {
       const sky = $("sky");
       if (!sky) return;
@@ -665,14 +681,84 @@
       return d.toLocaleDateString(undefined, { month: "long", day: "numeric" });
     }
 
+    // Ask the rotation Worker for this ornament's next variant index.
+    // Returns the index, or null on any problem (then the caller falls back).
+    // A dry run asks with peek=1 so previewing does not use up a turn.
+    async function fetchOrnamentIndex(tag, n, peek) {
+      const base = String(ROTATION_WORKER_URL || "").trim().replace(/\/+$/, "");
+      if (!base || typeof fetch !== "function") return null;
+      const url = base + "/next?o=" + encodeURIComponent(tag) + "&n=" + encodeURIComponent(String(n)) +
+        (peek ? "&peek=1" : "");
+      const controller = (typeof AbortController === "function") ? new AbortController() : null;
+      let timer = null;
+      const timeout = new Promise(function (resolve) {
+        timer = setTimeout(function () {
+          if (controller) { try { controller.abort(); } catch (err) {} }
+          resolve(null);
+        }, ROTATION_TIMEOUT_MS);
+      });
+      const request = (async function () {
+        try {
+          const res = await fetch(url, {
+            cache: "no-store",
+            credentials: "omit",
+            signal: controller ? controller.signal : undefined
+          });
+          if (!res.ok) return null;
+          const data = await res.json();
+          const index = data && data.index;
+          if (!Number.isInteger(index) || index < 0 || index >= n) return null;
+          return index;
+        } catch (err) {
+          return null;
+        }
+      })();
+      try {
+        return await Promise.race([request, timeout]);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
     function choose(now, params, lastId) {
       const when = parseDateOverride(params.date, now) || now;
       const inDecember = when.getMonth() === 11;
       const season = (params.season >= 1 && params.season <= 3) ? params.season : seasonForYear(when.getFullYear());
       const days = DAYS[String(season)] || [];
       const day = inDecember && days.length ? days[dayIndexFor(when)] : null;
-      const pick = day ? pickVariant(day, lastId) : null;
-      return { when: when, inDecember: inDecember, season: season, day: day, pick: pick };
+      const options = day ? availableVariants(day) : [];
+      return { when: when, inDecember: inDecember, season: season, day: day, options: options, pick: null, method: "" };
+    }
+
+    // Decide which variant to play: the ornament's shared round-robin counter
+    // when the QR code carried ?o=<tag> and the Worker answers, otherwise the
+    // per-phone "random, not the same twice in a row" choice.
+    async function pickFor(result, params, lastId) {
+      const options = result.options;
+      if (!result.day || !options.length) return;
+      let fallbackReason = "";
+      if (!params.ornament) {
+        fallbackReason = "no ornament tag in the link";
+      } else if (!params.ornamentValid) {
+        fallbackReason = "invalid ornament tag";
+      } else if (!String(ROTATION_WORKER_URL || "").trim()) {
+        fallbackReason = "rotation Worker not configured yet";
+      } else if (options.length > 1) {
+        const index = await fetchOrnamentIndex(params.ornament, options.length, params.dry);
+        if (index !== null) {
+          result.pick = options[index];
+          result.method = "ornament \u201c" + params.ornament + "\u201d shared counter" +
+            (params.dry ? " (preview, counter not advanced)" : "");
+          return;
+        }
+        fallbackReason = "rotation Worker unavailable";
+      } else {
+        result.pick = options[0];
+        result.method = "only one video available today";
+        return;
+      }
+      result.pick = pickVariant(result.day, lastId);
+      result.method = "this phone" + (fallbackReason ? " (" + fallbackReason + ")" : "");
     }
 
     function showSleeping() {
@@ -704,23 +790,28 @@
         '<h2>' + heading + '</h2>' +
         '<p>' + blurb + '</p>' +
         '<a class="btn" href="' + url + '" rel="noopener">Open Santa on YouTube</a>' +
-        (dry ? '<p class="note">' + url + '</p>' : '');
+        (dry ? '<p class="note">' + url + '</p><p class="note">Rotation: ' + escapeHtml(result.method) + '</p>' : '');
       return url;
     }
 
-    const params = parseParams();
-    const lastId = readLastId();
-    const result = choose(new Date(), params, lastId);
-    snow();
-    if (!result.inDecember) {
-      showSleeping();
-    } else {
+    async function main() {
+      const params = parseParams();
+      const lastId = readLastId();
+      const result = choose(new Date(), params, lastId);
+      snow();
+      if (!result.inDecember) {
+        showSleeping();
+        return;
+      }
+      await pickFor(result, params, lastId);
       if (result.pick) writeLastId(result.pick.id);
       const url = showTakingYou(result, params.dry);
       if (url && !params.dry) {
         location.replace(url);
       }
     }
+
+    main();
   </script>
 </body>
 </html>

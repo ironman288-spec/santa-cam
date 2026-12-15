@@ -1,6 +1,8 @@
 # Santa Cam
 
-A tiny December page for Ken's Santa's Kindness tree ornament. Scanning the new QR code opens this page on any phone. It picks a short official Santa's Kindness YouTube video for the current season and date, choosing a random A/B/C variant for that day (never the same video twice in a row), then immediately sends the phone to that video on YouTube (`https://www.youtube.com/watch?v=…`) so iPhone and Android can open the YouTube app or site.
+A tiny December page for Santa's Kindness tree ornaments. Scanning an ornament's QR code opens this page on any phone. It picks a short official Santa's Kindness YouTube video for the current season and date, and takes turns through that day's A/B/C variants, then immediately sends the phone to that video on YouTube (`https://www.youtube.com/watch?v=…`) so iPhone and Android can open the YouTube app or site.
+
+Each ornament gets its own QR code with its own tag, for example **https://ironman288-spec.github.io/santa-cam/?o=ken**. Scans of the same ornament share one rotation counter, so the videos take turns no matter which phone scans it.
 
 Live at **https://ironman288-spec.github.io/santa-cam/** (GitHub Pages from this repo's `main` branch).
 
@@ -8,16 +10,28 @@ Live at **https://ironman288-spec.github.io/santa-cam/** (GitHub Pages from this
 
 The ornament's original QR code (`https://qrco.de/2547j1zqu14`) used to play a short Santa video, but the company stopped hosting the videos and it now just lands on the [Santa's Kindness YouTube playlists](https://www.youtube.com/@santaskindness7429/playlists). This replacement code goes straight to the right video for the day instead.
 
-![Santa Cam QR code](qr-santa-cam.png)
-
-The QR code is in `qr-santa-cam.png` (print) and `qr-santa-cam.svg` (sharpest for any size), in a deep crimson (`#A8232F`) to match the original ornament print.
+QR codes are not stored in this repo. Make one for each ornament with `generate-qr.py` (see [Make a QR code for a new ornament](#make-a-qr-code-for-a-new-ornament)). The codes are a deep crimson (`#A8232F`) to match the original ornament print.
 
 ## How a video is chosen
 
 - **Season:** `((year - 2026) mod 3) + 1`. December 2026 is Season 1, 2027 is Season 2, 2028 is Season 3, then it repeats.
 - **Only in December.** Any other month shows a friendly “Santa is sleeping until December” note. No redirect happens.
 - **Date:** December 1–23 each use that season's matching kindness day (the playlists have 23 daily activities). December 24–31 reuse day 23. Official Christmas Eve extras (several morning-to-night prep videos on the 24th, plus one each on the 25th and 26th) are **not** in the public YouTube playlists.
-- **Variant:** Each scan picks a random available A/B/C variant for that day. A/B/C are the three daily messages from the original ornament (“scan a few times a day”). The same video is never chosen twice in a row. The last-played video id is stored in `localStorage`, or in a cookie if storage is blocked (for example Safari private mode). Videos YouTube reported as unavailable are skipped. If only one available variant exists that day, that one plays, even on a repeat scan.
+- **Variant:** A/B/C are the three daily messages from the original ornament (“scan a few times a day”). Videos YouTube reported as unavailable are skipped. If only one available variant exists that day, that one plays, even on a repeat scan.
+
+### Per ornament (QR codes with `?o=<tag>`)
+
+Every ornament's QR code links to the page with its own tag, `?o=ken`, `?o=grandma`, and so on. The page asks a small Cloudflare Worker (`worker/`) for that ornament's next variant. The Worker keeps one round-robin counter per tag, so scans of the same ornament go A, B, C, A, B, C, … across every phone in that household, and one ornament's scans never affect another's.
+
+- The Worker waits at most about 1.5 seconds. If it is slow, down, or not deployed yet, or the tag is not valid, the page falls back to the per-phone method below, so a scan always gets a video.
+- If the day's available variants change (for example a 2-variant day after a 3-variant day), the counter simply continues modulo the new count.
+- **Privacy:** no IP addresses or personal data are stored. The Worker only keeps a counter for each ornament tag. It does not read or save IP addresses, cookies, or browser details, and the page sends no cookies to it.
+
+Until the Worker is deployed and its URL is pasted into `ROTATION_WORKER_URL` near the top of the script in `index.html`, every scan uses the per-phone method.
+
+### Per phone (fallback, or links without `?o=`)
+
+Each scan picks a random available A/B/C variant for that day, never the same video twice in a row on that phone. The last-played video id is stored in `localStorage`, or in a cookie if storage is blocked (for example Safari private mode). This only tracks one phone, so different phones scanning the same ornament can land on the same video.
 
 ## Test overrides
 
@@ -27,10 +41,11 @@ Add query parameters to preview a day without waiting. In December the page redi
 ?season=2&date=12-24
 ?season=1&date=2026-12-06
 ?season=1&date=2026-12-06&dry=1
+?o=ken&dry=1         (preview ornament "ken")
 ?date=11-15          (shows the sleeping note)
 ```
 
-`date` can be `12-24` or `2026-12-24`. `dry=1` (or just `dry`) shows the title, variant, and YouTube link and does not call `location.replace`. There is no time-of-day override; each load still randomizes among that day's available variants.
+`date` can be `12-24` or `2026-12-24`. `dry=1` (or just `dry`) shows the title, variant, and YouTube link and does not call `location.replace`. It also shows a **Rotation:** line saying which method picked the video (the ornament's shared counter, or this phone and why). A dry run with an ornament tag only peeks at the counter, so previewing does not use up that ornament's next turn. Combine `o=` with the other overrides as needed, for example `?o=ken&season=1&date=2026-12-06&dry=1`.
 
 ## Opening the video
 
@@ -38,23 +53,86 @@ The Santa's Kindness videos have embedding turned off (`playable_in_embed: false
 
 A couple of Season 1 and Season 2 IDs were also reported as “not available” (listed in the tables). yt-dlp flagged two Season 2 videos as DRM-protected; they may still play normally in the YouTube app or site, so they stay in the schedule.
 
-## QR code
+## Make a QR code for a new ornament
 
-Regenerate the crimson print-ready PNG and SVG (requires `pip install segno`):
+Pick a short tag for the ornament: lowercase letters, digits and dashes, up to 32 characters, for example `ken`, `grandma`, or `aunt-sue`. Give every ornament a different tag so each one rotates on its own. Tags are case-insensitive (`Ken` and `ken` share a counter).
 
-```bash
-python3 generate-qr.py https://ironman288-spec.github.io/santa-cam/ qr-santa-cam
-```
+1. Install the helper's requirements (Python 3):
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. Generate the code. Add `--sheet` to also get the printable letter-size sheet:
+
+   ```bash
+   python3 generate-qr.py ken --sheet
+   python3 generate-qr.py grandma --sheet --out-dir ~/santa-cam-qr
+   ```
+
+   This writes `qr-<tag>.png` (print-ready), `qr-<tag>.svg` (sharpest at any size), and with `--sheet`, `qr-<tag>-print-sheet.pdf`. The code links to `https://ironman288-spec.github.io/santa-cam/?o=<tag>`.
+
+   Options:
+
+   | Option | Default | What it does |
+   | --- | --- | --- |
+   | `--out-dir DIR` | current folder | Where to save the files. Keep them outside the repo, or anywhere you like; generated `qr-*` images are git-ignored. |
+   | `--color "#RRGGBB"` | `#A8232F` | QR color. |
+   | `--base-url URL` | `https://ironman288-spec.github.io/santa-cam/` | Page the code opens. |
+   | `--sheet` | off | Also make the print sheet. |
+
+3. Check it: scan the PNG with a phone camera before printing. It should open the Santa Cam page with `?o=<tag>` at the end.
+
+A new tag needs no setup on the Worker. Its counter starts the first time that ornament is scanned.
+
+### Printing
 
 Print the square, including the white border, so it sits fully inside the ornament's round window (about 1.5 inches). Leave a little margin around the code so the three corner squares stay visible. Error correction is set to H.
 
-## Printing
+`qr-<tag>-print-sheet.pdf` is a letter-size sheet with the code at six exact sizes (0.75", 1", 1.25", 1.5", 2" and 2.5" wide). Print it at **100% / Actual size** with **Fit to page turned off**, then cut out the size that fits the ornament. Printing the PNG directly usually makes the printer stretch it to fill the page.
 
-`qr-print-sheet.pdf` is a letter-size sheet with the code at six exact sizes (0.75", 1", 1.25", 1.5", 2" and 2.5" wide). Print it at **100% / Actual size** with **Fit to page turned off**, then cut out the size that fits the ornament. Printing the PNG directly usually makes the printer stretch it to fill the page.
+The ornament that used the old code without a tag keeps working with per-phone rotation, but reprint it with its own tagged code to get per-ornament rotation.
+
+## Deploy the rotation Worker
+
+The Worker in `worker/` runs on the Cloudflare Workers free tier. It uses one SQLite-backed Durable Object per ornament tag, which is available on the free plan and keeps the counter exact even when two scans arrive at the same moment.
+
+1. Create a free account at https://dash.cloudflare.com/sign-up (skip this if you already have one).
+2. Install Node.js, then from this repo:
+
+   ```bash
+   cd worker
+   npx wrangler login
+   ```
+
+   This opens Cloudflare in a browser; approve access.
+3. Deploy:
+
+   ```bash
+   npx wrangler deploy
+   ```
+
+   The first deploy creates the Durable Object. Wrangler prints the Worker URL, like `https://santa-cam-rotation.<your-subdomain>.workers.dev`.
+4. Check it. Each call should return the next index, cycling 0, 1, 2:
+
+   ```bash
+   curl "https://santa-cam-rotation.<your-subdomain>.workers.dev/next?o=ken&n=3"
+   ```
+
+5. Paste that URL into `index.html`, on the line near the top of the script:
+
+   ```js
+   const ROTATION_WORKER_URL = "https://santa-cam-rotation.<your-subdomain>.workers.dev";
+   ```
+
+   Commit and push to `main`. GitHub Pages republishes within a minute or two.
+6. Test with `https://ironman288-spec.github.io/santa-cam/?o=ken&dry=1`. The **Rotation:** line should say the ornament's shared counter.
+
+The Worker only allows browser requests from `https://ironman288-spec.github.io`. If the site moves to another domain, change `ALLOWED_ORIGIN` in `worker/worker.js` and redeploy.
 
 ## Hosting
 
-GitHub Pages serves this repo's `main` branch (root). Files: `index.html` (the page), `schedule.json` (the video schedule, for reference), `generate-qr.py` (QR helper), `qr-santa-cam.png` / `.svg` (the QR code), and `qr-print-sheet.pdf` (print sheet at exact sizes). Edit `index.html` to change the schedule, and Pages republishes within a minute or two.
+GitHub Pages serves this repo's `main` branch (root). Files: `index.html` (the page), `schedule.json` (the video schedule, for reference), `generate-qr.py` and `requirements.txt` (QR helper), and `worker/` (the per-ornament rotation counter). Edit `index.html` to change the schedule, and Pages republishes within a minute or two.
 
 ## Schedule
 
