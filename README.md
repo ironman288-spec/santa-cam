@@ -2,7 +2,7 @@
 
 A tiny December page for Santa's Kindness tree ornaments. Scanning an ornament's QR code opens this page on any phone. It picks a short official Santa's Kindness YouTube video for the current season and date, and takes turns through that day's A/B/C variants, then immediately sends the phone to that video on YouTube (`https://www.youtube.com/watch?v=…`) so iPhone and Android can open the YouTube app or site.
 
-Each ornament gets its own QR code with its own tag, for example **https://ironman288-spec.github.io/santa-cam/?o=ken**. Scans of the same ornament share one rotation counter, so the videos take turns no matter which phone scans it.
+Each ornament gets its own QR code with its own tag, for example **https://ironman288-spec.github.io/santa-cam/?o=NAME**. Scans of the same ornament share one rotation counter, so the videos take turns no matter which phone scans it.
 
 Live at **https://ironman288-spec.github.io/santa-cam/** (GitHub Pages from this repo's `main` branch).
 
